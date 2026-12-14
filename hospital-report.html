@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hospital Analytics Dashboard | Yash Lodhi</title>
+<meta name="description" content="Report: Power BI hospital analytics dashboard covering admissions, departments, cities and treatment costs.">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f6fc,#070d24);--card:light-dark(#fff,#111b40);--ink:light-dark(#0b1433,#eef1ff);--mute:light-dark(#4a5578,#a7b0d6);--line:light-dark(#dde2f2,#24305e);--blue:#3b4fd8;--teal:#4fc1c6;--yel:#f7e463}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.15}
+header{background:#0b1433;color:#eef1ff;padding:18px 0 44px}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+.back{color:var(--teal);font-weight:600;text-decoration:none;display:inline-block;min-height:44px;line-height:44px}
+header h1{font-size:clamp(30px,5vw,46px);font-weight:800;margin:18px 0 10px}
+.sub{color:#cfd6ff;font-size:19px;margin:0}
+.meta{color:#a7b0d6;font-size:15px;margin-top:14px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.tags span{background:#1a2657;border-radius:999px;padding:4px 12px;font-size:14px}
+main{background:var(--card);border:1px solid var(--line);border-radius:18px;margin:-24px auto 48px;padding:8px 32px 32px}
+@media(max-width:600px){main{padding:4px 18px 24px;border-radius:0;border-left:0;border-right:0}}
+main h2{font-size:28px;margin:32px 0 8px}main h3{font-size:24px;margin:32px 0 8px;padding-top:12px;border-top:1px solid var(--line)}main h4{font-size:19px;margin:24px 0 6px}
+main p,main li{max-width:72ch}
+img{max-width:100%;height:auto;display:block;margin:20px auto;border-radius:10px;border:1px solid var(--line);background:#fff}
+.scroll{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;font-size:14px;width:100%}th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{background:light-dark(#eef0fb,#1a2657)}
+.key{background:light-dark(#eef0fb,#1a2657);border-left:4px solid var(--blue);border-radius:10px;padding:14px 18px;margin:20px 0}
+a{color:var(--blue)}
+footer{color:var(--mute);font-size:14px;text-align:center;padding:0 0 40px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="back" href="./">← Back to portfolio</a>
+<h1>Hospital Analytics Dashboard</h1>
+<p class="sub">A Power BI view of patients, admissions and treatment costs across 8 hospitals</p>
+<p class="meta">Project by Yash Lodhi · Nov 2026</p>
+<div class="tags"><span>Power BI</span><span>DAX</span><span>Data modelling</span></div>
+</div></header>
+<main class="wrap">
+<div class="key"><strong>In short:</strong> a one-page Power BI dashboard that gives hospital managers a single view of patient volume, admissions, staffing and treatment costs across 8 hospitals, with filters to compare years, hospitals, patient gender and insurance type.</div>
+<img src="hospital-cover.jpg" alt="Hospital Analytics Dashboard in Power BI">
+<h3>The question</h3>
+<p>Hospital managers need to see quickly where demand comes from and what it costs. This dashboard answers four everyday questions: how many patients and admissions there are, which departments are busiest, how admissions change through the year, and where patients come from.</p>
+<h3>The data model</h3>
+<p>The report uses a star schema with an <strong>Admissions</strong> fact table linked to four dimension tables (<strong>Patients</strong>, <strong>Doctors</strong>, <strong>Departments</strong> and <strong>Hospitals</strong>) and a <strong>Date</strong> table for time intelligence. All headline numbers come from DAX measures kept in a separate measures table:</p>
+<ul><li>Total Hospitals, Total Doctors and Total Patients</li><li>Total Admissions</li><li>Total Treatment Cost and Avg Treatment Cost</li></ul>
+<h3>What the dashboard shows</h3>
+<ul>
+<li><strong>KPI cards</strong> across the top for hospitals, doctors, patients, admissions and treatment cost.</li>
+<li><strong>Monthly Admission Trend</strong>: a line chart of admissions by month.</li>
+<li><strong>Admission by Type</strong>: a donut chart splitting Emergency, Elective and Urgent admissions.</li>
+<li><strong>Admissions by Department</strong> and <strong>Patients by City</strong>: ranked bar charts.</li>
+<li><strong>Slicers</strong> for year, hospital name, gender and insurance type, so every visual can be filtered at once.</li>
+</ul>
+<h3>Key findings</h3>
+<p>The figures below are for the view shown above (2023, female patients, NHS insurance). Values are read from the charts and rounded.</p>
+<ul>
+<li><strong>Emergency Medicine is the busiest department</strong>, with about 760 admissions, roughly 1.7 times General Surgery, the next busiest. Paediatrics has the fewest.</li>
+<li><strong>Most admissions are emergencies</strong>: about 49% Emergency, 29% Elective and 22% Urgent.</li>
+<li><strong>Admissions are seasonal</strong>: they peak in January (about 250), fall to a low in May (about 145) and climb back to about 230 by December.</li>
+<li><strong>London has the most patients</strong> (about 350), followed by Manchester, while Bristol has the fewest (about 100).</li>
+<li><strong>Cost</strong>: about £11M in total treatment cost, with an average treatment cost of about £5K, across 8 hospitals and 104 doctors.</li>
+</ul>
+<h3>What this could mean for managers</h3>
+<ul>
+<li>Plan extra Emergency Medicine staff and beds for the winter months, when admissions peak.</li>
+<li>Use the quieter spring months for planned (elective) work and staff training.</li>
+<li>Focus capacity planning on London and Manchester, which account for the most patients.</li>
+</ul>
+<h3>Tools and skills</h3>
+<p>Power BI Desktop, DAX measures, star-schema data modelling, interactive slicers and dashboard design.</p>
+</main>
+<footer>© 2026 Yash Lodhi · <a href="./">Portfolio</a></footer>
+</body>
+</html>
