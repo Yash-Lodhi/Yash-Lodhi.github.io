@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yash Lodhi | Data Analyst Portfolio</title>
+<meta name="description" content="Data analytics portfolio of Yash Lodhi: dashboards, SQL and Python projects.">
+<meta property="og:title" content="Yash Lodhi | Data Analyst Portfolio">
+<meta property="og:description" content="Dashboards, SQL and Python data projects.">
+<meta name="claude:search" content="Data analytics portfolio page. Visitors browse project cards, filter by tool, search and open project details.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style id="css">
+:root{color-scheme:light dark;--navy:#0b1433;--bg:light-dark(#f4f6fc,#070d24);--card:light-dark(#ffffff,#111b40);--ink:light-dark(#0b1433,#eef1ff);--mute:light-dark(#4a5578,#a7b0d6);--line:light-dark(#dde2f2,#24305e);--blue:#3b4fd8;--teal:#4fc1c6;--yel:#f7e463;--red:#e8452c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.05;margin:0}
+a{color:inherit}
+button,input,textarea,select{font:inherit;font-size:16px}
+button{cursor:pointer;border:0;border-radius:10px;min-height:44px;padding:0 16px;font-weight:600}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* header + hero */
+.top{background:var(--navy);color:#eef1ff}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;flex-wrap:wrap}
+.brand{font-family:"Red Hat Display";font-weight:800;font-size:18px;display:flex;align-items:center;gap:10px}
+.scale{display:flex;height:10px;width:56px;border-radius:5px;overflow:hidden}.scale i{flex:1}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.btn{background:var(--yel);color:var(--navy)}
+.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
+.hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:40px;padding:36px 0 56px;align-items:center}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr);gap:28px}}
+.who{display:flex;gap:18px;align-items:center;margin-bottom:18px}
+.av{width:88px;height:88px;border-radius:50%;flex:none;background:linear-gradient(135deg,var(--blue),var(--teal));display:grid;place-items:center;font:800 32px "Red Hat Display";color:#fff;overflow:hidden;border:3px solid var(--yel)}
+.av img{width:100%;height:100%;object-fit:cover}
+.hero h1{font-size:clamp(34px,6vw,52px);font-weight:800}
+.head{font-size:19px;color:#cfd6ff;margin:6px 0 0}
+.loc{color:#a7b0d6;font-size:15px;margin-top:4px}
+.bio{font-size:17px;max-width:62ch;color:#dfe4ff;margin:0 0 18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:#1a2657;color:#eef1ff;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.links a{color:var(--teal);font-weight:600;text-decoration:none;border-bottom:2px solid transparent}.links a:hover{border-color:var(--teal)}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{background:#121d4a;border-radius:16px;padding:18px 20px}
+.tile b{display:block;font:800 40px/1 "Red Hat Display"}
+.tile span{color:#a7b0d6;font-size:14px}
+.tile:nth-child(1) b{color:var(--yel)}.tile:nth-child(2) b{color:var(--teal)}.tile:nth-child(3) b{color:#8d9bff}.tile:nth-child(4) b{color:var(--red)}
+.toolbars{grid-column:1/-1;background:#121d4a;border-radius:16px;padding:16px 20px}
+.toolbars h3{font-size:15px;color:#a7b0d6;font-weight:600;margin-bottom:10px}
+.tb{display:grid;grid-template-columns:7em minmax(0,1fr) 2em;gap:10px;align-items:center;font-size:14px;margin:6px 0}
+.tb div{height:10px;border-radius:5px;background:#1f2b60}.tb div i{display:block;height:100%;border-radius:5px}
+.tb em{font-style:normal;color:#a7b0d6;text-align:end}
+
+/* projects */
+.ctl{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:32px 0 16px}
+.ctl h2{font-size:clamp(28px,4vw,38px);font-weight:800}
+.search{flex:1 1 220px;max-width:340px;min-height:44px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:0 14px}
+.filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.f{flex:none;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:999px;min-height:40px;font-weight:500}
+.f[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px;padding:12px 0 64px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s;position:relative}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgb(11 20 51/.18)}
+.thumb{aspect-ratio:16/9;display:block;width:100%;padding:0;border-radius:0;background:var(--navy);overflow:hidden;position:relative}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.cbody{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.cat{font-size:13px;font-weight:600;color:var(--blue)}
+:root[data-theme=dark] .cat{color:var(--teal)}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .cat{color:var(--teal)}}
+.card h3{font-size:21px;font-weight:700}
+.card p{margin:0;color:var(--mute);font-size:15px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.tag{font-size:13px;padding:3px 10px;border-radius:999px;background:light-dark(#eef0fb,#1a2657);color:var(--ink)}
+.star{position:absolute;top:10px;left:10px;background:var(--yel);color:var(--navy);font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}
+.own{display:flex;gap:6px;padding:0 18px 16px}
+.own button{min-height:38px;padding:0 12px;font-size:14px;background:light-dark(#eef0fb,#1a2657);color:var(--ink)}
+.own .del{color:var(--red)}
+.empty{grid-column:1/-1;text-align:center;padding:48px 20px;color:var(--mute);border:2px dashed var(--line);border-radius:18px}
+.addcard{border:2px dashed var(--line);background:transparent;color:var(--mute);border-radius:18px;min-height:280px;display:grid;place-items:center;font:700 18px "Red Hat Display"}
+.addcard:hover{border-color:var(--blue);color:var(--blue)}
+.sample{font-size:13px;color:var(--mute);margin:0}
+.note{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 18px;border-radius:12px;box-shadow:0 10px 30px rgb(0 0 0/.3);z-index:60;max-width:calc(100% - 32px);font-size:15px}
+footer{background:var(--navy);color:#a7b0d6;padding:28px 0;font-size:14px}
+
+/* dialogs */
+dialog{border:0;border-radius:20px;padding:0;width:min(720px,calc(100% - 24px));max-height:calc(100% - 24px);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgb(7 13 36/.7)}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--card);z-index:2}
+.dh h2{font-size:24px}
+.x{background:transparent;color:var(--ink);font-size:24px;padding:0 12px}
+.db{padding:20px 22px;display:grid;gap:14px}
+label{display:grid;gap:6px;font-weight:600;font-size:14px}
+label small{font-weight:400;color:var(--mute)}
+input[type=text],input[type=url],input[type=email],textarea,select{width:100%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:10px 12px}
+textarea{min-height:110px;resize:vertical}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}@media(max-width:560px){.row2{grid-template-columns:minmax(0,1fr)}}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:14px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.drop img{width:120px;aspect-ratio:16/9;object-fit:cover;border-radius:8px}
+.check{display:flex;gap:10px;align-items:center;font-weight:500}
+.check input{width:22px;height:22px}
+.df{display:flex;justify-content:flex-end;gap:10px;padding:16px 22px;border-top:1px solid var(--line);flex-wrap:wrap}
+.df .ghost{color:var(--ink)}
+.btn2{background:var(--blue);color:#fff}
+.view img.hero-img{width:100%;border-radius:14px;display:block;background:var(--navy)}
+.view .sec h3{font-size:16px;margin:4px 0 6px;color:var(--mute);font-weight:600}
+.view .sec p{margin:0 0 4px;white-space:pre-wrap}
+.view .go{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;background:var(--blue);color:#fff;text-decoration:none;font-weight:600}
+.nav{display:flex;justify-content:space-between;gap:10px}
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="top"><div class="wrap"><div class="bar"><div class="brand"><span class="scale"><i style="background:#3b4fd8"></i><i style="background:#4fc1c6"></i><i style="background:#f7e463"></i><i style="background:#e8452c"></i></span>Portfolio</div></div></div></header>
+</div>
+
+<dialog id="pdlg"><form id="pform" method="dialog">
+  <div class="dh"><h2 id="ptitle">Add project</h2><button type="button" class="x" data-close aria-label="Close">×</button></div>
+  <div class="db">
+    <label>Project title<input type="text" id="p-title" required maxlength="120" placeholder="e.g. Hotel bookings analysis"></label>
+    <div class="row2">
+      <label>Category<input type="text" id="p-cat" list="cats" maxlength="60" placeholder="e.g. Dashboard"></label>
+      <label>Date<input type="text" id="p-date" maxlength="30" placeholder="e.g. Nov 2026"></label>
+    </div>
+    <datalist id="cats"><option>Dashboard</option><option>Data analysis</option><option>SQL</option><option>Data cleaning</option><option>Machine learning</option><option>Visualization</option></datalist>
+    <label>Short summary <small>Shown on the card</small><textarea id="p-sum" maxlength="400" style="min-height:80px" placeholder="One or two sentences about what you built"></textarea></label>
+    <label>The question / objective<textarea id="p-obj" maxlength="2000" style="min-height:80px" placeholder="What problem were you solving?"></textarea></label>
+    <label>Key insights &amp; results<textarea id="p-ins" maxlength="3000" placeholder="One per line works well"></textarea></label>
+    <label>Tools <small>Comma separated</small><input type="text" id="p-tools" maxlength="200" placeholder="Power BI, SQL, Excel"></label>
+    <div class="row2">
+      <label>Project link <small>https:// only</small><input type="url" id="p-link" maxlength="500" placeholder="https://"></label>
+      <label>Code / data link<input type="url" id="p-code" maxlength="500" placeholder="https://github.com/…"></label>
+    </div>
+    <label>Cover image <small>A screenshot of your dashboard or chart</small>
+      <div class="drop" id="p-drop"><img id="p-prev" alt="" hidden><input type="file" id="p-img" accept="image/*"><button type="button" id="p-imgx" class="ghost" hidden>Remove image</button></div>
+    </label>
+    <label class="check"><input type="checkbox" id="p-feat"> Feature this project (shows first)</label>
+  </div>
+  <div class="df"><button type="button" class="ghost" data-close>Cancel</button><button type="submit" class="btn2" id="psave">Save project</button></div>
+</form></dialog>
+
+<dialog id="edlg"><form id="eform" method="dialog">
+  <div class="dh"><h2>Edit profile</h2><button type="button" class="x" data-close aria-label="Close">×</button></div>
+  <div class="db">
+    <div class="drop"><div class="av" id="e-av" style="width:72px;height:72px;font-size:26px"></div><label style="flex:1">Profile photo<input type="file" id="e-img" accept="image/*"></label><button type="button" id="e-imgx" class="ghost" style="color:var(--ink)">Remove</button></div>
+    <div class="row2"><label>Name<input type="text" id="e-name" required maxlength="80"></label><label>Location<input type="text" id="e-loc" maxlength="80"></label></div>
+    <label>Headline<input type="text" id="e-head" maxlength="140"></label>
+    <label>About me<textarea id="e-bio" maxlength="1200"></textarea></label>
+    <label>Skills <small>Comma separated</small><input type="text" id="e-skills" maxlength="400"></label>
+    <div class="row2"><label>LinkedIn<input type="url" id="e-li" maxlength="300" placeholder="https://linkedin.com/in/…"></label><label>GitHub<input type="url" id="e-gh" maxlength="300" placeholder="https://github.com/…"></label></div>
+    <div class="row2"><label>Maven Showcase / other link<input type="url" id="e-web" maxlength="300" placeholder="https://"></label><label>Email<input type="email" id="e-mail" maxlength="200"></label></div>
+  </div>
+  <div class="df"><button type="button" class="ghost" data-close>Cancel</button><button type="submit" class="btn2">Save profile</button></div>
+</form></dialog>
+
+<dialog id="vdlg"><div class="dh"><h2 id="vtitle"></h2><button type="button" class="x" data-close aria-label="Close">×</button></div><div class="db view" id="vbody"></div><div class="df nav"><button type="button" class="ghost" id="vprev" style="color:var(--ink)">← Previous</button><button type="button" class="ghost" id="vnext" style="color:var(--ink)">Next →</button></div></dialog>
+
+<script type="application/json" id="state">{"v":1,"sample":true,"profile":{"name":"Yash Lodhi","headline":"Data Analyst · Power BI · SQL · Excel","location":"London, UK","bio":"I turn messy data into clear stories. I enjoy building dashboards that help teams make faster decisions, and I'm always taking on new data challenges to sharpen my skills.","skills":["Power BI","SQL","Excel","Python","Tableau","Data cleaning","DAX","Storytelling"],"linkedin":"","github":"","web":"","email":"","photo":""},"projects":[{"id":"s1","title":"Coffee shop sales dashboard","cat":"Dashboard","date":"Oct 2026","sum":"An interactive Power BI report tracking revenue, peak hours and best-selling products across three stores.","obj":"Which products and time slots drive revenue, and where should the owner focus staffing?","ins":"Mornings (7–10am) bring in about half of daily revenue\nOne store under-performs on weekends\nBakery items are often bought together with coffee — a bundle opportunity","tools":["Power BI","DAX","Excel"],"link":"","code":"","img":"","feat":true},{"id":"s2","title":"Customer churn analysis","cat":"Data analysis","date":"Aug 2026","sum":"SQL and Python analysis of a telecom dataset to find who leaves, and why.","obj":"Identify the main drivers of churn and the customers most at risk.","ins":"Month-to-month contracts churn far more than annual ones\nChurn is highest in the first six months\nSuggested a loyalty offer for new customers","tools":["SQL","Python","Tableau"],"link":"","code":"","img":"","feat":false},{"id":"s3","title":"Hotel bookings data cleaning","cat":"Data cleaning","date":"Jun 2026","sum":"Cleaned and modelled a 100k-row bookings file in Excel and Power Query, ready for reporting.","obj":"Fix duplicates, missing values and inconsistent dates so the data can be trusted.","ins":"Removed duplicate bookings\nStandardised country and date formats\nBuilt a reusable Power Query pipeline","tools":["Excel","Power Query"],"link":"","code":"","img":"","feat":false}],"t":1797067222937}</script>
+
+<script id="app-js">
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl=u=>/^https:\/\//i.test(u||'')?u:'';
+const safeImg=u=>/^data:image\/(png|jpe?g|webp|gif);base64,/i.test(u||'')?u:'';
+const LS='portfolio-state-v1';
+let S=JSON.parse($('#state').textContent);
+let local=false;
+try{const l=localStorage.getItem(LS);if(l){const o=JSON.parse(l);if(o&&o.projects&&(o.t||0)>(S.t||0)){S=o;local=true}}}catch(e){}
+let canEdit=false,editing=false,artifact=null,ready=false;
+let q='',tool='All',viewIdx=-1,editId=null,pimg='',eimg='';
+
+const COLORS=['#3b4fd8','#4fc1c6','#f7e463','#e8452c','#8d9bff','#7dd3a8'];
+const initials=n=>(n||'?').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0].toUpperCase()).join('');
+const sorted=()=>[...S.projects].sort((a,b)=>(b.feat?1:0)-(a.feat?1:0));
+const allTools=()=>{const m={};S.projects.forEach(p=>(p.tools||[]).forEach(t=>m[t]=(m[t]||0)+1));return Object.entries(m).sort((a,b)=>b[1]-a[1])};
+const visible=()=>sorted().filter(p=>(tool==='All'||(p.tools||[]).includes(tool))&&(!q||[p.title,p.sum,p.cat,(p.tools||[]).join(' ')].join(' ').toLowerCase().includes(q)));
+
+function cover(p,i){
+  const img=safeImg(p.img);
+  if(img)return `<img src="${img}" alt="">`;
+  // generated chart-like cover
+  const c=COLORS[i%COLORS.length],h=[40,65,50,80,58,90,72];
+  return `<svg viewBox="0 0 320 180" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="180" fill="#0b1433"/>${h.map((v,k)=>`<rect x="${30+k*38}" y="${160-v*1.3}" width="24" height="${v*1.3}" rx="4" fill="${COLORS[(i+k)%COLORS.length]}" opacity="${k%2?0.85:1}"/>`).join('')}<text x="20" y="34" fill="#eef1ff" font-family="Red Hat Display" font-weight="800" font-size="20">${esc(initials(p.title))}</text><rect x="20" y="44" width="40" height="4" rx="2" fill="${c}"/></svg>`;
+}
+
+function render(){
+  const P=S.profile,ph=safeImg(P.photo),tools=allTools(),max=tools[0]?.[1]||1;
+  const links=[['LinkedIn',P.linkedin],['GitHub',P.github],['Portfolio link',P.web]].filter(l=>safeUrl(l[1])).map(l=>`<a href="${esc(l[1])}" target="_blank" rel="noopener">${l[0]} ↗</a>`).join('')+(P.email?`<span style="color:#a7b0d6">${esc(P.email)}</span>`:'');
+  const v=visible();
+  $('#app').innerHTML=`
+  <header class="top"><div class="wrap">
+    <div class="bar"><div class="brand"><span class="scale"><i style="background:#3b4fd8"></i><i style="background:#4fc1c6"></i><i style="background:#f7e463"></i><i style="background:#e8452c"></i></span>Portfolio</div>
+      <div class="acts">${canEdit?(editing?`<button class="ghost" id="b-prof">Edit profile</button><button class="btn" id="b-add">+ Add project</button><button class="ghost" id="b-dl">Download site file</button><button class="ghost" id="b-done">Done</button>`:`<button class="btn" id="b-edit">Edit portfolio</button>`):''}</div></div>
+    <div class="hero">
+      <div>
+        <div class="who"><div class="av">${ph?`<img src="${ph}" alt="">`:esc(initials(P.name))}</div>
+          <div><h1>${esc(P.name)}</h1><p class="head">${esc(P.headline)}</p>${P.location?`<div class="loc">${esc(P.location)}</div>`:''}</div></div>
+        <p class="bio">${esc(P.bio)}</p>
+        <div class="chips">${(P.skills||[]).map(s=>`<span class="chip">${esc(s)}</span>`).join('')}</div>
+        ${links?`<div class="links">${links}</div>`:''}
+        ${S.sample?`<p class="sample" style="color:#8792c2;margin-top:16px">Sample profile and projects — ${canEdit?'tap “Edit portfolio” to replace them with yours.':'the owner hasn’t added their own yet.'}</p>`:''}
+      </div>
+      <div class="tiles">
+        <div class="tile"><b>${S.projects.length}</b><span>projects</span></div>
+        <div class="tile"><b>${tools.length}</b><span>tools used</span></div>
+        ${tools.length?`<div class="toolbars"><h3>Tools across projects</h3>${tools.slice(0,5).map(([t,n],k)=>`<div class="tb"><span>${esc(t)}</span><div><i style="width:${n/max*100}%;background:${COLORS[k%COLORS.length]}"></i></div><em>${n}</em></div>`).join('')}</div>`:''}
+      </div>
+    </div>
+  </div></header>
+  <main class="wrap">
+    <div class="ctl"><h2>Projects</h2><input class="search" id="q" type="search" placeholder="Search projects" value="${esc(q)}" aria-label="Search projects"></div>
+    <div class="filters" role="group" aria-label="Filter by tool">${['All',...tools.map(t=>t[0])].map(t=>`<button class="f" data-tool="${esc(t)}" aria-pressed="${t===tool}">${esc(t)}</button>`).join('')}</div>
+    <div class="grid">
+      ${editing?`<button class="addcard" id="b-add2">+ Add a project</button>`:''}
+      ${v.map(p=>{const i=S.projects.indexOf(p);return `<article class="card">
+        <button class="thumb" data-view="${esc(p.id)}" aria-label="Open ${esc(p.title)}">${cover(p,i)}</button>
+        ${p.feat?'<span class="star">Featured</span>':''}
+        <div class="cbody"><span class="cat">${esc(p.cat||'Project')}${p.date?' · '+esc(p.date):''}</span><h3>${esc(p.title)}</h3><p>${esc(p.sum)}</p>
+        <div class="tags">${(p.tools||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div></div>
+        ${editing?`<div class="own"><button data-edit="${esc(p.id)}">Edit</button><button data-up="${esc(p.id)}" aria-label="Move earlier">↑</button><button data-down="${esc(p.id)}" aria-label="Move later">↓</button><button class="del" data-del="${esc(p.id)}">Delete</button></div>`:''}
+      </article>`}).join('')}
+      ${!v.length?`<div class="empty">${S.projects.length?'No projects match. Try another filter.':'No projects yet.'}</div>`:''}
+    </div>
+  </main>
+  <footer><div class="wrap">© ${new Date().getFullYear()} ${esc(P.name)} · Built to showcase data projects</div></footer>`;
+}
+
+function note(t){const n=document.createElement('div');n.className='note';n.textContent=t;document.body.appendChild(n);setTimeout(()=>n.remove(),3200)}
+
+function buildDoc(){
+  const json=JSON.stringify(S).replace(/</g,'\\'+'u003c');
+  const dlgs=['#pdlg','#edlg','#vdlg'].map(id=>TEMPL[id]).join('\n');
+  return '<!DOCTYPE html>\n<html lang="en">\n<head>'+HEAD+'</head>\n<body>\n<div id="app"></div>\n'+dlgs+'\n<script type="application/json" id="state">'+json+'<\/script>\n<script id="app-js">'+$('#app-js').textContent+'<\/script>\n</body>\n</html>';
+}
+// capture pristine markup before anything changes
+const meta=n=>document.querySelector(`meta[name="${n}"]`)?.getAttribute('content')||'';
+const HEAD='\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>'+esc(document.title)+'</title>\n<meta name="claude:search" content="'+esc(meta('claude:search'))+'">\n<link rel="preconnect" href="https://fonts.googleapis.com">\n<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">\n<style id="css">'+$('#css').textContent+'</style>\n';
+const TEMPL={};['#pdlg','#edlg','#vdlg'].forEach(id=>TEMPL[id]=$(id).outerHTML);
+
+async function save(msg){
+  S.t=Date.now();
+  if(artifact&&canEdit&&!local){
+    try{await artifact.publish(buildDoc());note(msg+' — published');return}
+    catch(e){if(/conflict/i.test(e?.code||e?.message||'')){note('Someone saved at the same time; reloading');return}note('Could not publish ('+(e?.code||'error')+'). Saved in this browser.')}
+  }
+  try{localStorage.setItem(LS,JSON.stringify(S));if(!artifact)note(msg+' — now tap “Download site file” and upload it')}catch(e){note('Could not save: storage is full. Try a smaller image.')}
+  render();
+}
+
+// image compress
+function readImg(file,maxW){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,maxW/im.width),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',0.78))};im.onerror=rej;im.src=r.result};r.onerror=rej;r.readAsDataURL(file)})}
+
+// project form
+function openP(id){
+  editId=id;const p=S.projects.find(x=>x.id===id)||{};
+  $('#ptitle').textContent=id?'Edit project':'Add project';
+  $('#p-title').value=p.title||'';$('#p-cat').value=p.cat||'';$('#p-date').value=p.date||'';$('#p-sum').value=p.sum||'';$('#p-obj').value=p.obj||'';$('#p-ins').value=p.ins||'';$('#p-tools').value=(p.tools||[]).join(', ');$('#p-link').value=p.link||'';$('#p-code').value=p.code||'';$('#p-feat').checked=!!p.feat;
+  pimg=p.img||'';showPimg();$('#p-img').value='';
+  $('#pdlg').showModal();
+}
+function showPimg(){$('#p-prev').hidden=!pimg;$('#p-imgx').hidden=!pimg;if(pimg)$('#p-prev').src=safeImg(pimg)}
+$('#p-img').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{pimg=await readImg(f,1100);showPimg()}catch(err){note('That image could not be read')}});
+$('#p-imgx').addEventListener('click',()=>{pimg='';$('#p-img').value='';showPimg()});
+$('#pform').addEventListener('submit',e=>{
+  e.preventDefault();
+  const d={title:$('#p-title').value.trim(),cat:$('#p-cat').value.trim(),date:$('#p-date').value.trim(),sum:$('#p-sum').value.trim(),obj:$('#p-obj').value.trim(),ins:$('#p-ins').value.trim(),tools:$('#p-tools').value.split(',').map(s=>s.trim()).filter(Boolean),link:safeUrl($('#p-link').value.trim()),code:safeUrl($('#p-code').value.trim()),img:pimg,feat:$('#p-feat').checked};
+  if(!d.title)return;
+  if(S.sample){S.projects=S.projects.filter(p=>!/^s\d$/.test(p.id)||p.id===editId);S.sample=false}
+  if(editId&&S.projects.some(p=>p.id===editId)){Object.assign(S.projects.find(p=>p.id===editId),d)}
+  else S.projects.unshift({id:'p'+Date.now().toString(36),...d});
+  $('#pdlg').close();tool='All';render();save(editId?'Project updated':'Project added');
+});
+
+// profile form
+function openE(){const P=S.profile;$('#e-name').value=P.name||'';$('#e-loc').value=P.location||'';$('#e-head').value=P.headline||'';$('#e-bio').value=P.bio||'';$('#e-skills').value=(P.skills||[]).join(', ');$('#e-li').value=P.linkedin||'';$('#e-gh').value=P.github||'';$('#e-web').value=P.web||'';$('#e-mail').value=P.email||'';eimg=P.photo||'';showEimg();$('#e-img').value='';$('#edlg').showModal()}
+function showEimg(){const a=$('#e-av');a.textContent='';if(safeImg(eimg)){const i=new Image();i.src=eimg;i.alt='';a.appendChild(i)}else a.textContent=initials($('#e-name').value)}
+$('#e-img').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{eimg=await readImg(f,400);showEimg()}catch(err){note('That image could not be read')}});
+$('#e-imgx').addEventListener('click',()=>{eimg='';showEimg()});
+$('#eform').addEventListener('submit',e=>{e.preventDefault();Object.assign(S.profile,{name:$('#e-name').value.trim()||'Your Name',location:$('#e-loc').value.trim(),headline:$('#e-head').value.trim(),bio:$('#e-bio').value.trim(),skills:$('#e-skills').value.split(',').map(s=>s.trim()).filter(Boolean),linkedin:safeUrl($('#e-li').value.trim()),github:safeUrl($('#e-gh').value.trim()),web:safeUrl($('#e-web').value.trim()),email:$('#e-mail').value.trim(),photo:eimg});$('#edlg').close();render();save('Profile saved')});
+
+// view dialog
+function openV(id){const list=visible();viewIdx=list.findIndex(p=>p.id===id);showV();if(!$('#vdlg').open)$('#vdlg').showModal()}
+function showV(){
+  const list=visible(),p=list[viewIdx];if(!p)return;const i=S.projects.indexOf(p);
+  $('#vtitle').textContent=p.title;
+  const ins=(p.ins||'').split('\n').map(s=>s.trim()).filter(Boolean);
+  $('#vbody').innerHTML=`${safeImg(p.img)?`<img class="hero-img" src="${safeImg(p.img)}" alt="${esc(p.title)} cover">`:`<div style="border-radius:14px;overflow:hidden;aspect-ratio:16/9">${cover(p,i)}</div>`}
+    <div class="cat">${esc(p.cat||'Project')}${p.date?' · '+esc(p.date):''}</div>
+    ${p.sum?`<div class="sec"><p style="font-size:17px">${esc(p.sum)}</p></div>`:''}
+    ${p.obj?`<div class="sec"><h3>Objective</h3><p>${esc(p.obj)}</p></div>`:''}
+    ${ins.length?`<div class="sec"><h3>Key insights</h3><ul style="margin:0;padding-left:20px">${ins.map(s=>`<li>${esc(s.replace(/^[-•]\s*/,''))}</li>`).join('')}</ul></div>`:''}
+    ${(p.tools||[]).length?`<div class="sec"><h3>Tools</h3><div class="tags">${p.tools.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div></div>`:''}
+    <div style="display:flex;gap:10px;flex-wrap:wrap">${safeUrl(p.link)?`<a class="go" href="${esc(p.link)}" target="_blank" rel="noopener">View project ↗</a>`:''}${safeUrl(p.code)?`<a class="go" style="background:var(--navy)" href="${esc(p.code)}" target="_blank" rel="noopener">Code / data ↗</a>`:''}</div>`;
+  $('#vprev').disabled=viewIdx<=0;$('#vnext').disabled=viewIdx>=list.length-1;
+  $('#vprev').style.opacity=viewIdx<=0?.4:1;$('#vnext').style.opacity=viewIdx>=list.length-1?.4:1;
+}
+$('#vprev').addEventListener('click',()=>{if(viewIdx>0){viewIdx--;showV()}});
+$('#vnext').addEventListener('click',()=>{if(viewIdx<visible().length-1){viewIdx++;showV()}});
+document.addEventListener('keydown',e=>{if(!$('#vdlg').open)return;if(e.key==='ArrowLeft')$('#vprev').click();if(e.key==='ArrowRight')$('#vnext').click()});
+
+// delegated clicks
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button,[data-close]');if(!t)return;
+  if(t.matches('[data-close]')){t.closest('dialog').close();return}
+  if(t.id==='b-edit'){editing=true;render();return}
+  if(t.id==='b-done'){editing=false;render();return}
+  if(t.id==='b-dl'){S.t=S.t||Date.now();const b=new Blob([buildDoc()],{type:'text/html'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='index.html';document.body.appendChild(a);a.click();a.remove();note('Downloaded index.html — upload it to replace the old file');return}
+  if(t.id==='b-add'||t.id==='b-add2'){openP(null);return}
+  if(t.id==='b-prof'){openE();return}
+  if(t.dataset.tool){tool=t.dataset.tool;render();return}
+  if(t.dataset.view){openV(t.dataset.view);return}
+  if(t.dataset.edit){openP(t.dataset.edit);return}
+  const mv=t.dataset.up||t.dataset.down;
+  if(mv){const a=S.projects,i=a.findIndex(p=>p.id===mv),j=i+(t.dataset.up?-1:1);if(j>=0&&j<a.length){[a[i],a[j]]=[a[j],a[i]];render();save('Order saved')}return}
+  if(t.dataset.del){
+    if(t.dataset.sure){S.projects=S.projects.filter(p=>p.id!==t.dataset.del);render();save('Project deleted')}
+    else{t.dataset.sure='1';t.textContent='Tap again to delete';setTimeout(()=>{if(t.isConnected){delete t.dataset.sure;t.textContent='Delete'}},3000)}
+  }
+});
+document.addEventListener('input',e=>{if(e.target.id==='q'){q=e.target.value.toLowerCase().trim();const pos=e.target.selectionStart;render();const n=$('#q');n.focus();n.setSelectionRange(pos,pos)}});
+$('#e-name').addEventListener('input',()=>{if(!safeImg(eimg))showEimg()});
+
+render();
+
+// edit mode: open the site with #edit at the end of the address
+const isEdit=()=>location.hash==='#edit';
+canEdit=isEdit();render();
+addEventListener('hashchange',()=>{canEdit=isEdit();editing=canEdit&&editing;render()});
+}
+</script>
+</body>
+</html>
